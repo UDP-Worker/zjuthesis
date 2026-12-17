@@ -1,0 +1,19 @@
+\ifOpticsProposal
+  % Keep physical page parity without printing running heads on blank sheets.
+  \ifTrueBlankPage\else
+    \ifthenelse{\equal{\TwoSide}{true}}{\RequirePackage{emptypage}}{}
+  \fi
+  \hypersetup{hypertexnames=false}
+  \renewcommand{\TitleTypeName}{浙江大学本科生毕业论文（设计）}
+  \newcommand{\OpticsRunningStyle}{%
+    \commonhead
+    \fancyfoot{}%
+    \fancyfoot[C]{\songti\zihao{-5}\thepage}%
+  }
+  \fancypagestyle{common}{\OpticsRunningStyle}
+  \fancypagestyle{previous}{\OpticsRunningStyle}
+  % Allow space for the delimiter in 一、 and for three-level numbers.
+  \renewcommand{\cftchapnumwidth}{2.5em}
+  \renewcommand{\cftsubsecnumwidth}{2.5em}
+  \renewcommand{\cftsubsubsecnumwidth}{3.5em}
+\fi
