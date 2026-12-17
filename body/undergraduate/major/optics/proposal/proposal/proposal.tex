@@ -1,0 +1,56 @@
+\chapter{开题报告}
+\begin{refsection}
+\section{问题提出的背景}
+\subsection{背景介绍}
+在焦距不变时，缩小圆孔会增大衍射斑\supercite{optics-hecht}。
+\subsection{研究目的和意义}
+本课题拟测量第一暗环半径，检验其与孔径直径的反比关系。
+
+\section{论文的主要内容和技术路线}
+\subsection{主要研究内容}
+令波长为 \(550\,\mathrm{nm}\)，焦距为 \(100\,\mathrm{mm}\)。
+由式~(\ref{eq:optics-radius})~计算表~\ref{tab:optics-radius}~中的理论值。
+\begin{table}[htbp]
+  \centering
+  \caption{不同圆孔直径下的第一暗环半径}\label{tab:optics-radius}
+  \songti\zihao{5}\linespreadsingle\selectfont
+  \begin{tabular}{cc}
+    \toprule
+    圆孔直径（mm） & 第一暗环半径（\(\mu\mathrm{m}\)） \\
+    \midrule
+    5  & 13.42 \\
+    10 & 6.71 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+\subsection{技术路线}
+按图~\ref{fig:optics-aperture}~设置光阑，记录焦平面图像。
+以亮斑中心为原点对光强作径向平均，再定位第一个极小值。
+\begin{figure}[htbp]
+  \centering
+  \setlength{\unitlength}{1mm}
+  \begin{picture}(80,22)
+    \put(15,11){\circle{10}}
+    \put(10,11){\vector(1,0){10}}
+    \put(20,11){\vector(-1,0){10}}
+    \put(22,10){\makebox(14,3){5 mm}}
+    \put(50,11){\circle{20}}
+    \put(40,11){\vector(1,0){20}}
+    \put(60,11){\vector(-1,0){20}}
+    \put(62,10){\makebox(14,3){10 mm}}
+  \end{picture}
+  \caption{两种光阑的通光孔径示意图}\label{fig:optics-aperture}
+\end{figure}
+\subsection{可行性分析}
+先用衍射模型生成连续光强分布\supercite{optics-goodman}，再根据像素尺寸模拟采样。
+
+\section{研究计划进度安排及预期目标}
+\subsection{进度安排}
+第一阶段校准像素尺寸，第二阶段采集图像，第三阶段分析测量误差。
+\subsection{预期目标}
+给出实测半径及其不确定度，并与理论值比较。
+
+\clearpage
+\linespreadsingle
+\printbibliography[title={参考文献}]
+\end{refsection}

@@ -1,0 +1,26 @@
+\chapter{文献综述}
+\begin{refsection}
+\section{背景介绍}
+圆孔成像时，点光源的像由中央亮斑和衍射环组成\supercite{optics-goodman}。
+中央亮斑的尺寸给出了评估探测器采样间隔的一个尺度。
+
+\section{国内外研究现状}
+\subsection{衍射与采样}
+\subsubsection{第一暗环半径}
+设波长为 \(\lambda\)，焦距为 \(f\)，圆孔直径为 \(D\)。
+在近轴条件下，焦平面第一暗环半径 \(r\) 满足\supercite{optics-hecht}
+\begin{equation}
+  r \approx 1.22\,\lambda f/D .
+  \label{eq:optics-radius}
+\end{equation}
+
+\subsection{存在的问题}
+实际相机的像素对入射光强做面积积分，离散采样的最低值可能高于理论暗环的光强。
+
+\section{研究展望}
+可对比不同孔径下的径向光强曲线，估计像素积分对暗环定位的影响。
+
+\clearpage
+\linespreadsingle
+\printbibliography[title={参考文献}]
+\end{refsection}
