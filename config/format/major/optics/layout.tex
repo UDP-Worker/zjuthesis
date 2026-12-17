@@ -12,6 +12,15 @@
   }
   \fancypagestyle{common}{\OpticsRunningStyle}
   \fancypagestyle{previous}{\OpticsRunningStyle}
+  % Apply after the contents and the general proposal numbering setup.
+  \appto\bodystyle{%
+    \raggedbottom
+    \setlength{\parskip}{0pt}%
+    \ctexset{chapter/beforeskip=-19bp}%
+    \renewcommand{\theequation}{\arabic{chapter}.\arabic{equation}}%
+    % One line of the Word template's document grid.
+    \renewcommand{\bibfont}{\songti\fontsize{10.5bp}{15.6bp}\selectfont}%
+  }
   % Allow space for the delimiter in 一、 and for three-level numbers.
   \renewcommand{\cftchapnumwidth}{2.5em}
   \renewcommand{\cftsubsecnumwidth}{2.5em}
