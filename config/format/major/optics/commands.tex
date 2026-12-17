@@ -1,0 +1,41 @@
+% Only the undergraduate thesis proposal has an optics profile.
+\newif\ifOpticsProposal
+\ifthenelse{\equal{\Degree}{undergraduate}\and
+            \equal{\Period}{proposal}\and\equal{\Type}{thesis}}
+  {\OpticsProposaltrue}{}
+\newif\ifOpticsArchive
+\OpticsArchivefalse
+
+\ifOpticsProposal
+  \RequirePackage{pict2e}
+  \let\OpticsDefaultBody\inputbody
+  \renewcommand{\inputbody}[1]{%
+    \IfFileExists{body/undergraduate/major/optics/#1.tex}
+      {\input{body/undergraduate/major/optics/#1.tex}}
+      {\OpticsDefaultBody{#1}}%
+  }
+  \newcommand*{\OpticsOriginalPDF}{}
+  \newcommand*{\OpticsEvaluationPDF}{}
+  \newcommand*{\OpticsRequirementsPDF}{}
+  \newcommand{\OpticsTranslationInfo}[3]{%
+    \par\noindent 译文题目：#1\par
+    \noindent 原文题目：#2\par
+    \noindent 原文来源：#3\par\medskip
+  }
+  % Each sheet of an official form is printed on its own recto.
+  \newcount\OpticsSheet
+  \newcommand{\OpticsForm}[1]{%
+    \cleardoublepage
+    \begingroup
+      \OpticsSheet=1
+      \edef\OpticsSheets{\the\XeTeXpdfpagecount "#1" }%
+      \loop
+        \includepdf[pages=\the\OpticsSheet,pagecommand={\thispagestyle{empty}}]{#1}%
+        \cleardoublepage
+      \ifnum\OpticsSheet<\OpticsSheets
+        \advance\OpticsSheet by 1
+      \repeat
+    \endgroup
+  }
+  \addbibresource{body/undergraduate/major/optics/proposal/examples.bib}
+\fi
