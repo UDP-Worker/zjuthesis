@@ -1,0 +1,11 @@
+\ifOpticsProposal
+  \ifOpticsArchive
+    \ifx\OpticsEvaluationPDF\empty
+      \ClassWarningNoLine{zjuthesis}{Missing OpticsEvaluationPDF; attach the official form separately}
+    \else
+      \OpticsForm{\OpticsEvaluationPDF}
+    \fi
+  \fi
+\else
+  \input{page/undergraduate/proposal/post.tex}
+\fi

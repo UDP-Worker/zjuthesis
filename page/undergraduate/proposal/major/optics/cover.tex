@@ -1,0 +1,27 @@
+\ifOpticsProposal
+  \cleardoublepage
+  \thispagestyle{empty}
+  \begingroup
+    \centering
+    \includegraphics[width=.5\paperwidth]{logo/zjuchar.pdf}\par
+    \vspace{6mm}
+    {\heiti\bfseries\zihao{-1}
+      本~~科~~生~~毕~~业~~论~~文（设计）\par
+      \vspace{5mm}文献综述和开题报告\par}
+    \vspace{14mm}
+    \includegraphics[width=.17\paperwidth]{logo/zju.pdf}\par
+    \vspace{15mm}
+    \fangsong\bfseries\zihao{3}
+    \newcommand{\OpticsField}[1]{%
+      \ifthenelse{\equal{\BlindReview}{true}}{\strut}{#1}\par
+      \vspace{-1ex}\hrulefill}
+    \begin{tabularx}{.9\textwidth}{@{}l>{\centering\arraybackslash}X@{}}
+      姓名与学号 & \OpticsField{\StudentName\quad\StudentID} \\
+      指导教师   & \OpticsField{\AdvisorName} \\
+      年级与专业 & \OpticsField{\Grade 级\Major} \\
+      所在学院   & \OpticsField{\Department}
+    \end{tabularx}\par
+  \endgroup
+\else
+  \input{page/undergraduate/proposal/cover.tex}
+\fi

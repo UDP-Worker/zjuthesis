@@ -1,0 +1,11 @@
+\ifOpticsProposal
+  \ifOpticsArchive
+    \ifx\OpticsRequirementsPDF\empty
+      \input{page/undergraduate/proposal/previous.tex}
+    \else
+      \OpticsForm{\OpticsRequirementsPDF}
+    \fi
+  \fi
+\else
+  \input{page/undergraduate/proposal/previous.tex}
+\fi
